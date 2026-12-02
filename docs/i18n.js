@@ -3,7 +3,7 @@
    Full translations: English, Deutsch, Türkçe, Español, Français. Every other language
    shows in the picker and falls back to English here; "More languages" opens Google Translate. */
 window.CRBHUB_I18N = {
-  en: { _n: 'English', language: 'Language', more: 'More languages (Google Translate)…',
+  en: { _n: 'English', language: 'Language', apps: 'Apps', more: 'More languages (Google Translate)…',
     moreNote: 'This opens the page through Google Translate, so Google sees this page. Continue?',
     projects: 'Projects', learning: 'Learning', research: 'Research', games: 'Games',
     dark: 'Dark mode', light: 'Light mode',
@@ -22,7 +22,7 @@ window.CRBHUB_I18N = {
     runOut: 'That opens the app. It is built for Windows.', close: 'Close',
     made: 'Made by CRB with Claude.', source: 'Source' },
 
-  de: { _n: 'Deutsch', language: 'Sprache', more: 'Weitere Sprachen (Google Übersetzer)…',
+  de: { _n: 'Deutsch', language: 'Sprache', apps: 'Apps', more: 'Weitere Sprachen (Google Übersetzer)…',
     moreNote: 'Das öffnet die Seite über Google Übersetzer, Google sieht also diese Seite. Weiter?',
     projects: 'Projekte', learning: 'Lernen', research: 'Forschung', games: 'Spiele',
     dark: 'Dunkelmodus', light: 'Hellmodus',
@@ -41,7 +41,7 @@ window.CRBHUB_I18N = {
     runOut: 'Das öffnet die App. Sie ist für Windows gebaut.', close: 'Schließen',
     made: 'Gemacht von CRB mit Claude.', source: 'Quelle' },
 
-  tr: { _n: 'Türkçe', language: 'Dil', more: 'Daha fazla dil (Google Çeviri)…',
+  tr: { _n: 'Türkçe', language: 'Dil', apps: 'Uygulamalar', more: 'Daha fazla dil (Google Çeviri)…',
     moreNote: 'Bu, sayfayı Google Çeviri üzerinden açar; Google bu sayfayı görür. Devam edilsin mi?',
     projects: 'Projeler', learning: 'Öğrenme', research: 'Araştırma', games: 'Oyunlar',
     dark: 'Koyu mod', light: 'Açık mod',
@@ -60,7 +60,7 @@ window.CRBHUB_I18N = {
     runOut: 'Bu, uygulamayı açar. Windows için yapılmıştır.', close: 'Kapat',
     made: 'CRB tarafından Claude ile yapıldı.', source: 'Kaynak' },
 
-  es: { _n: 'Español', language: 'Idioma', more: 'Más idiomas (Google Translate)…',
+  es: { _n: 'Español', language: 'Idioma', apps: 'Aplicaciones', more: 'Más idiomas (Google Translate)…',
     moreNote: 'Esto abre la página a través de Google Translate, así que Google verá esta página. ¿Continuar?',
     projects: 'Proyectos', learning: 'Aprender', research: 'Investigación', games: 'Juegos',
     dark: 'Modo oscuro', light: 'Modo claro',
@@ -79,7 +79,7 @@ window.CRBHUB_I18N = {
     runOut: 'Eso abre la app. Está hecha para Windows.', close: 'Cerrar',
     made: 'Hecho por CRB con Claude.', source: 'Código' },
 
-  fr: { _n: 'Français', language: 'Langue', more: 'Plus de langues (Google Traduction)…',
+  fr: { _n: 'Français', language: 'Langue', apps: 'Applications', more: 'Plus de langues (Google Traduction)…',
     moreNote: 'Cela ouvre la page via Google Traduction : Google verra cette page. Continuer ?',
     projects: 'Projets', learning: 'Apprendre', research: 'Recherche', games: 'Jeux',
     dark: 'Mode sombre', light: 'Mode clair',
