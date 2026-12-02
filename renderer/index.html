@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-XNfYdUW7S7AWSxlvq47SGsGIxvvzKwvUGdsFQQ/zXf4='; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <title>CrbHub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="titlebar">
+    <div id="brand"><span class="logo">C</span><span>CrbHub</span></div>
+    <nav id="tabs" aria-label="Open tools"></nav>
+    <button id="new-tab" class="icon-btn" title="Open menu">+</button>
+    <div class="grow"></div>
+    <button id="help-btn" class="pill-btn" title="Help: how every tool works, how to use it and how to read it">❓ Help</button>
+    <button id="panic-btn" class="pill-btn" title="Panic: wipe browsing data, lock every vault, drop VPN/proxy/Tor">⏻ Panic</button>
+    <button id="exposure-btn" class="pill-btn" title="See everything that is publicly visible about you (Ctrl+Shift+I)">◉ My data</button>
+  </header>
+
+  <aside id="sidebar">
+    <button class="side-btn home" data-tool="home" title="Menu">☰</button>
+    <div id="side-tools"></div>
+    <div class="spacer"></div>
+    <div id="shield-state" title="Connection status"><span class="dot"></span></div>
+  </aside>
+
+  <main id="panels"></main>
+
+  <aside id="drawer" aria-label="Your public data">
+    <div class="dhead">
+      <b>◉ What the world can see</b>
+      <span>
+        <button id="drawer-copy" class="icon-btn small" title="Copy everything in this panel">⧉</button>
+        <button id="drawer-refresh" class="icon-btn small" title="Refresh">⟳</button>
+        <button id="drawer-close" class="icon-btn small" title="Close">×</button>
+      </span>
+    </div>
+    <div id="drawer-body"></div>
+  </aside>
+
+  <div id="toast" role="status"></div>
+
+  <script src="tools/registry.js"></script>
+  <script src="tools/kit-lib.js"></script>
+  <script src="tools/lockable.js"></script>
+  <script src="tools/cyber-common.js"></script>
+  <script src="tools/home.js"></script>
+  <script src="tools/help.js"></script>
+  <script src="tools/browser.js"></script>
+  <script src="tools/vpn.js"></script>
+  <script src="tools/connmon.js"></script>
+  <script src="tools/vault.js"></script>
+  <script src="tools/notes.js"></script>
+  <script src="tools/shredder.js"></script>
+  <script src="tools/speed.js"></script>
+  <script src="tools/scan.js"></script>
+  <script src="tools/netrecon.js"></script>
+  <script src="tools/dns.js"></script>
+  <script src="tools/http.js"></script>
+  <script src="tools/crypto.js"></script>
+  <script src="tools/secrets.js"></script>
+  <script src="tools/devkit.js"></script>
+  <script src="tools/inspect.js"></script>
+  <script src="tools/osfiles.js"></script>
+  <script src="tools/ossys.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

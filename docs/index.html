@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CrbHub — a privacy & security toolkit for your own computer. 37 tools in one hardened desktop app. Everything runs locally; nothing leaves your machine.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" id="themeColor">
+<title>CrbHub — CRB</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>
+/* Set theme before first paint to avoid a flash (shared key with the other CRB sites). */
+(function () { var t = null; try { t = localStorage.getItem('plain.theme'); } catch (e) {}
+  if (t !== 'dark' && t !== 'light') t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t); })();
+</script>
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#666;--line:#e5e5e5;--hover:#f6f6f6;--btn:#111;--btnfg:#fff}
+[data-theme=dark]{--bg:#000;--fg:#eee;--mut:#9a9a9a;--line:#2a2a2a;--hover:#111;--btn:#eee;--btnfg:#000}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 40px max(16px,env(safe-area-inset-right))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:.06em;text-decoration:none}
+.right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+select{height:40px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:0 10px;cursor:pointer;max-width:46vw}
+.iconbtn{height:40px;width:40px;border:1px solid var(--line);background:var(--bg);border-radius:8px;cursor:pointer;display:inline-grid;place-items:center}
+.navbtn{height:40px;border:1px solid var(--line);border-radius:8px;padding:0 12px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
+@media (hover:hover){.navbtn:hover,.iconbtn:hover{background:var(--hover)}}
+.hero{padding:16px 0 8px}
+.hero h1{font-size:clamp(34px,8vw,56px);margin:0 0 6px;letter-spacing:-.01em}
+.hero .tag{color:var(--mut);font-size:clamp(17px,3.5vw,20px);margin:0 0 14px}
+.hero p.intro{margin:0 0 18px;max-width:62ch}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.actions a,.actions button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-decoration:none;cursor:pointer;padding:0 18px;font-weight:600}
+.actions .primary{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
+@media (hover:hover){.actions a:hover,.actions button:hover{background:var(--hover)}.actions .primary:hover{opacity:.9;background:var(--btn)}}
+.plat{color:var(--mut);font-size:13px;margin:4px 0 0;letter-spacing:.02em}
+.sec{margin:34px 0 0}
+.sec h2{font-size:22px;margin:0 0 2px}
+.sec .cnt{color:var(--mut);font-size:14px;margin:0 0 14px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--mut);font-size:14px}
+.note-box{margin:34px 0 0;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--hover)}
+.note-box h2{margin:0 0 6px;font-size:18px}
+.note-box p{margin:0;color:var(--mut);font-size:15px;max-width:66ch}
+footer{color:var(--mut);font-size:13px;padding:30px 0 8px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.dlg{padding:20px;overflow:auto}
+.dhead{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.dhead h2{margin:0;font-size:22px}
+.dlg p{margin:10px 0}
+pre{background:var(--hover);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--fg)}
+@media (max-width:480px){.right{gap:6px}select{max-width:34vw}.navbtn{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="./" aria-label="CRB — CrbHub">CRB</a>
+    <div class="right">
+      <a class="navbtn" href="/Claude/" data-t="projects">Projects</a>
+      <a class="navbtn" href="/learning/" data-t="learning">Learning</a>
+      <a class="navbtn" href="/research/" data-t="research">Research</a>
+      <a class="navbtn" href="/games/" data-t="games">Games</a>
+      <label class="vh" for="lang" data-t="language">Language</label>
+      <select id="lang"></select>
+      <button class="iconbtn" id="theme" type="button" aria-label="Dark mode"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>CrbHub</h1>
+      <p class="tag" data-t="tagline">A privacy &amp; security toolkit for your own computer.</p>
+      <p class="intro" data-t="intro"></p>
+      <div class="actions">
+        <a class="primary" id="dl" href="https://github.com/brknue/crbhub/archive/refs/heads/main.zip" data-t="download">Download</a>
+        <a id="gh" href="https://github.com/brknue/crbhub" rel="noopener" data-t="github">View on GitHub</a>
+        <button type="button" id="runBtn" data-t="run">How to run</button>
+      </div>
+      <p class="plat" data-t="winNote">Windows · built with Electron</p>
+    </section>
+
+    <section class="sec">
+      <h2 data-t="inside">What’s inside</h2>
+      <p class="cnt" data-t="count">37 tools in 5 groups</p>
+      <ul class="cards">
+        <li class="card"><h3 data-t="catPrivacy">Privacy</h3><p data-t="catPrivacyD"></p></li>
+        <li class="card"><h3 data-t="catCyber">Cyber Toolkit</h3><p data-t="catCyberD"></p></li>
+        <li class="card"><h3 data-t="catSecrets">Secrets &amp; Keys</h3><p data-t="catSecretsD"></p></li>
+        <li class="card"><h3 data-t="catUtil">Utilities</h3><p data-t="catUtilD"></p></li>
+        <li class="card"><h3 data-t="catSystem">System &amp; Files</h3><p data-t="catSystemD"></p></li>
+      </ul>
+    </section>
+
+    <section class="note-box">
+      <h2 data-t="safe">Private by design</h2>
+      <p data-t="safeText"></p>
+    </section>
+  </main>
+
+  <footer>
+    <span>CrbHub</span>
+    <span data-t="made">Made by CRB with Claude.</span>
+    <span><span data-t="source">Source</span>: <a href="https://github.com/brknue/crbhub" rel="noopener">GitHub</a></span>
+  </footer>
+</div>
+
+<dialog id="runDlg" aria-labelledby="runTitle">
+  <div class="dlg">
+    <div class="dhead"><h2 id="runTitle" data-t="runTitle">Run CrbHub</h2><button class="iconbtn" id="runClose" type="button" aria-label="Close">✕</button></div>
+    <p data-t="runIntro"></p>
+    <pre>git clone https://github.com/brknue/crbhub
+cd crbhub
+npm install
+npm start</pre>
+    <p data-t="runOut"></p>
+  </div>
+</dialog>
+
+<noscript><p style="padding:16px">CrbHub’s page needs JavaScript. The app is on <a href="https://github.com/brknue/crbhub">GitHub</a>.</p></noscript>
+<script src="i18n.js"></script>
+<script>
+(function () {
+  'use strict';
+  var I18N = window.CRBHUB_I18N || { en: {} };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+  /* language (shared with the other CRB sites through plain.lang) */
+  function pickLang() {
+    var q = new URLSearchParams(location.search).get('lang'); if (q && I18N[q]) return q;
+    var s = null; try { s = localStorage.getItem('plain.lang'); } catch (e) {} if (s && I18N[s]) return s;
+    var nav = navigator.languages || [navigator.language || 'en'];
+    for (var i = 0; i < nav.length; i++) { var c = String(nav[i]).toLowerCase().split('-')[0]; if (I18N[c]) return c; }
+    return 'en';
+  }
+  var lang = pickLang();
+  function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
+
+  function fillLangSelect() {
+    var html = '';
+    Object.keys(I18N).forEach(function (c) { html += '<option value="' + c + '"' + (c === lang ? ' selected' : '') + '>' + esc(I18N[c]._n) + '</option>'; });
+    html += '<optgroup label="' + esc(t('more')) + '">';
+    (window.CRBHUB_MORE_LANGS || []).forEach(function (l) { html += '<option value="gt:' + l[0] + '">' + esc(l[1]) + '</option>'; });
+    $('lang').innerHTML = html + '</optgroup>';
+  }
+  function googleTranslate(code) {
+    var host = location.hostname.replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog';
+    location.href = 'https://' + host + location.pathname + '?lang=en&_x_tr_sl=en&_x_tr_tl=' + encodeURIComponent(code) + '&_x_tr_hl=' + encodeURIComponent(code);
+  }
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = I18N[lang] && I18N[lang]._rtl ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
+    $('lang').setAttribute('aria-label', t('language'));
+    $('runClose').setAttribute('aria-label', t('close'));
+    paintTheme();
+  }
+  $('lang').onchange = function () {
+    var v = this.value;
+    if (v.indexOf('gt:') === 0) { if (confirm(t('moreNote'))) googleTranslate(v.slice(3)); this.value = lang; return; }
+    lang = v; try { localStorage.setItem('plain.lang', v); } catch (e) {} applyLang();
+  };
+
+  /* theme (shared with Projects and the other CRB sites) */
+  function theme() { return document.documentElement.getAttribute('data-theme'); }
+  function paintTheme() {
+    var d = theme() === 'dark';
+    $('theme').textContent = d ? '☀' : '☾';
+    $('theme').setAttribute('aria-label', t(d ? 'light' : 'dark'));
+    $('theme').title = t(d ? 'light' : 'dark');
+    $('themeColor').setAttribute('content', d ? '#000000' : '#ffffff');
+  }
+  $('theme').onclick = function () {
+    var n = theme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', n);
+    try { localStorage.setItem('plain.theme', n); } catch (e) {}
+    paintTheme();
+  };
+
+  /* run dialog */
+  $('runBtn').onclick = function () { $('runDlg').showModal(); };
+  $('runClose').onclick = function () { $('runDlg').close(); };
+  $('runDlg').addEventListener('click', function (e) { if (e.target === this) this.close(); });
+
+  fillLangSelect();
+  applyLang();
+})();
+</script>
+</body>
+</html>
