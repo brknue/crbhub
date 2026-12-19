@@ -15,6 +15,11 @@ A plain, monochrome, Opera GX-style privacy + security hub for Windows. Every to
 | File Shredder | Multi-pass overwrite + name scramble + delete; system folders refused. |
 | Speed Test | Ping, jitter, download, upload through the current route. |
 
+## Report card, tray and Crimson
+- **Weekly privacy report card**: the Security Audit keeps a small history (`audit-history.json`: check names and ok/warn only) and shows a grade, what changed since the last check and the score over time. When the last check is a week old, CrbHub re-runs it by itself (read-only) and shows a notification. Turn it off in Settings.
+- **Tray**: CrbHub has a tray icon with Open CrbHub, **Open Crimson** (the installed app, or its web version), Settings, Panic and Quit. *Keep running in the tray* (Settings) makes closing the window hide CrbHub instead of quitting.
+- **Settings** tool: every CrbHub switch on one page, plus the Crimson section.
+
 ## Cyber Toolkit (self-built, Kali-style)
 | Tool | Equivalent |
 |---|---|

@@ -100,4 +100,17 @@ $o | ConvertTo-Json -Depth 5`;
   return { os: j.os || os.version(), checks, score };
 }
 
-module.exports = { removableDrives, lanScan, securityAudit, _test: { vendorOf, localIPv4 } };
+// ---------------- Weekly privacy report card ----------------
+// Adds one audit to the saved history (one entry per day, last 52 kept) and says what changed since the last one.
+function grade(pct) { return pct >= 90 ? 'A' : pct >= 75 ? 'B' : pct >= 60 ? 'C' : pct >= 40 ? 'D' : 'F'; }
+function recordAudit(history, r, now) {
+  const known = r.score.ok + r.score.warn;
+  const pct = known ? Math.round(r.score.ok / known * 100) : 0;
+  const entry = { at: now, pct, grade: grade(pct), checks: Object.fromEntries(r.checks.map((c) => [c.name, c.status])) };
+  const prev = (history || []).filter((h) => new Date(h.at).toDateString() !== new Date(now).toDateString());
+  const last = prev[prev.length - 1];
+  const changes = last ? Object.keys(entry.checks).filter((k) => last.checks[k] && last.checks[k] !== entry.checks[k]).map((k) => ({ name: k, from: last.checks[k], to: entry.checks[k] })) : [];
+  return { history: prev.concat(entry).slice(-52), report: { pct, grade: entry.grade, changes, since: last ? last.at : null } };
+}
+
+module.exports = { removableDrives, lanScan, securityAudit, recordAudit, _test: { vendorOf, localIPv4, grade, recordAudit } };

@@ -35,6 +35,23 @@ registerTool({
   },
 });
 
+// ---------------- Weekly privacy report card (part of the audit) ----------------
+function reportCard(r) {
+  if (!r.report) return null;
+  const word = { ok: 'good', warn: 'needs attention', unknown: 'unknown' };
+  const hist = (r.history || []).slice(-12);
+  return h('div', { class: 'cyber-card', style: 'margin-top:16px' },
+    h('div', { style: 'display:flex;gap:16px;align-items:center' },
+      h('b', { style: 'font-size:44px;line-height:1' }, r.report.grade),
+      h('div', {}, h('b', {}, 'Privacy report card · ' + r.report.pct + '% of known checks are good'),
+        h('div', { class: 'note' }, r.report.since ? 'Compared with ' + new Date(r.report.since).toLocaleDateString() + '. CrbHub re-checks by itself when the last check is a week old.' : 'First report. CrbHub re-checks by itself every week.'))),
+    r.report.changes.length
+      ? h('ul', { style: 'margin:10px 0 0' }, r.report.changes.map((c) => h('li', {}, c.name + ': ' + word[c.from] + ' → ' + word[c.to] + (c.to === 'ok' ? ' ✔' : c.to === 'warn' ? ' ⚠' : ''))))
+      : (r.report.since ? h('p', { class: 'note' }, 'No change since the last check.') : null),
+    hist.length > 1 ? h('div', { style: 'display:flex;gap:4px;align-items:flex-end;height:48px;margin-top:12px', title: 'Score over time' },
+      hist.map((x) => h('div', { title: new Date(x.at).toLocaleDateString() + ': ' + x.grade + ' (' + x.pct + '%)', style: 'flex:1;background:var(--ok);opacity:.75;border-radius:3px 3px 0 0;height:' + Math.max(4, x.pct) + '%' }))) : null);
+}
+
 // ---------------- Windows security audit ----------------
 registerTool({
   id: 'audit', name: 'Security Audit', icon: '✅', single: true,
@@ -52,6 +69,7 @@ registerTool({
             h('div', { class: 'stat' }, h('span', {}, 'Needs attention'), h('b', { style: 'color:var(--warn)' }, String(r.score.warn))),
             h('div', { class: 'stat' }, h('span', {}, 'Unknown'), h('b', {}, String(r.score.unknown))),
             h('div', { class: 'stat' }, h('span', {}, 'System'), h('b', { style: 'font-size:13px' }, r.os || '—'))),
+          reportCard(r),
           h('div', { class: 'results', style: 'margin-top:16px' }, r.checks.map((c) => h('div', { class: 'cyber-card', style: 'display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start' },
             h('div', { style: `font-size:18px;color:var(--${c.status === 'ok' ? 'ok' : c.status === 'warn' ? 'warn' : 'muted'})` }, mark[c.status]),
             h('div', {}, h('b', {}, c.name), c.detail ? h('div', { class: 'note' }, c.detail) : null)))));
