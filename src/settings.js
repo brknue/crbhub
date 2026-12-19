@@ -12,6 +12,8 @@ const DEFAULTS = {
   fingerprintShield: true,
   hideCookieBanners: true,
   killSwitch: false,
+  closeToTray: false,   // closing the window keeps CrbHub in the tray (with Crimson in its menu)
+  weeklyReport: true,   // re-run the security audit when the last one is a week old
 };
 const SEARCH_ENGINES = {
   duckduckgo: { name: 'DuckDuckGo', url: 'https://duckduckgo.com/?q=', home: 'https://duckduckgo.com/' },

@@ -192,3 +192,20 @@ assert.deepStrictEqual(an.dnsLookups.map((s) => s.name), ['example.org']);
 assert.strictEqual(an.http.length, 2);
 
 console.log('All unit checks passed');
+
+// --- weekly privacy report card: one entry per day, changes since the last check ---
+{
+  const { _test: si } = require('../src/sysinfo');
+  const audit = (fw, av) => ({ score: { ok: [fw, av].filter((x) => x === 'ok').length, warn: [fw, av].filter((x) => x === 'warn').length, unknown: 0 }, checks: [{ name: 'Firewall', status: fw }, { name: 'Antivirus', status: av }] });
+  const day = 864e5, t0 = Date.UTC(2026, 0, 5, 12);
+  let r = si.recordAudit([], audit('ok', 'warn'), t0);
+  assert.strictEqual(r.report.pct, 50); assert.strictEqual(r.report.grade, 'D'); assert.deepStrictEqual(r.report.changes, []);
+  r = si.recordAudit(r.history, audit('ok', 'ok'), t0 + 7 * day);
+  assert.strictEqual(r.history.length, 2); assert.strictEqual(r.report.grade, 'A');
+  assert.deepStrictEqual(r.report.changes, [{ name: 'Antivirus', from: 'warn', to: 'ok' }]);
+  r = si.recordAudit(r.history, audit('warn', 'ok'), t0 + 7 * day + 3600e3);   // same day replaces that day's entry
+  assert.strictEqual(r.history.length, 2); assert.deepStrictEqual(r.report.changes, [{ name: 'Firewall', from: 'ok', to: 'warn' }, { name: 'Antivirus', from: 'warn', to: 'ok' }]);
+  let h = []; for (let i = 0; i < 60; i++) h = si.recordAudit(h, audit('ok', 'ok'), t0 + i * day).history;
+  assert.strictEqual(h.length, 52);
+  console.log('report card ok');
+}

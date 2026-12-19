@@ -59,6 +59,7 @@ contextBridge.exposeInMainWorld('nyx', {
     drives: call('sys:drives'),
     lan: call('sys:lan'),
     audit: call('sys:audit'),
+    auditHistory: call('sys:audit-history'),
     onLanProgress: on('sys:lan-progress'),
   },
   danger: { wipe: call('danger:wipe') },
@@ -100,4 +101,6 @@ contextBridge.exposeInMainWorld('nyx', {
   onShortcut: on('browser:shortcut'),
   onNotice: on('app:notice'),
   onOpenTool: on('app:open-tool'),
+  onTrayPanic: on('tray:panic'),
+  openCrimson: call('crimson:open'),
 });

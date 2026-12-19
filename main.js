@@ -3,7 +3,8 @@
 // Security model: every renderer is sandboxed, has no Node access, and can only talk to
 // this process through the small, validated IPC surface defined below.
 
-const { app, BrowserWindow, session, ipcMain, shell, dialog, clipboard, webContents, Notification } = require('electron');
+const { app, BrowserWindow, session, ipcMain, shell, dialog, clipboard, webContents, Notification, Tray, Menu } = require('electron');
+const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const settings = require('./src/settings');
@@ -105,6 +106,7 @@ function createWindow() {
   // Closing with the VPN on: let the user choose instead of silently leaving it running.
   let closingDecided = false;
   mainWindow.on('close', (e) => {
+    if (!quitting && tray && settings.raw().closeToTray && !process.env.CRB_TEST) { e.preventDefault(); mainWindow.hide(); return; }
     if (closingDecided || !vpn.isConnected() || process.env.CRB_TEST) return;
     const choice = dialog.showMessageBoxSync(mainWindow, {
       type: 'question',
@@ -398,7 +400,9 @@ app.whenReady().then(() => {
   // ---- system inspection (read-only) ----
   handle('sys:drives', () => sysinfo.removableDrives());
   handle('sys:lan', () => gated('network scan', () => sysinfo.lanScan((p) => send('sys:lan-progress', p))));
-  handle('sys:audit', () => sysinfo.securityAudit());
+  handle('sys:audit', () => auditAndRecord());
+  handle('sys:audit-history', () => readAudits());
+  handle('crimson:open', () => openCrimson());
 
   // ---- elevated actions (one admin prompt each) ----
   handle('danger:wipe', (letter, label) => danger.wipeDrive(String(letter), String(label || '')));
@@ -427,7 +431,54 @@ app.whenReady().then(() => {
   });
 
   createWindow();
+  makeTray();
+  // weekly report card: re-check when the last audit is 7+ days old (read-only)
+  setTimeout(async () => {
+    if (!settings.raw().weeklyReport) return;
+    const h = readAudits(), last = h[h.length - 1];
+    if (last && Date.now() - last.at < 7 * 864e5) return;
+    try {
+      const r = await auditAndRecord();
+      if (Notification.isSupported()) new Notification({ title: 'CrbHub privacy report: ' + r.report.grade + ' (' + r.report.pct + '%)', body: r.report.changes.length ? r.report.changes.length + ' change(s) since the last check. Open Security Audit for details.' : 'Nothing changed since the last check.' }).show();
+    } catch { /* audit unavailable */ }
+  }, 20000);
 });
+
+// ---- report card history (plain JSON: check names and ok/warn only, nothing personal) ----
+function auditFile() { return path.join(app.getPath('userData'), 'audit-history.json'); }
+function readAudits() { try { const h = JSON.parse(fs.readFileSync(auditFile(), 'utf8')); return Array.isArray(h) ? h : []; } catch { return []; } }
+async function auditAndRecord() {
+  const r = await sysinfo.securityAudit();
+  const rec = sysinfo.recordAudit(readAudits(), r, Date.now());
+  try { fs.writeFileSync(auditFile(), JSON.stringify(rec.history)); } catch { /* read-only profile */ }
+  return { ...r, report: rec.report, history: rec.history.map((x) => ({ at: x.at, pct: x.pct, grade: x.grade })) };
+}
+
+// ---- Crimson: start the installed app, or its web version ----
+function openCrimson() {
+  const exe = path.join(process.env.LOCALAPPDATA || '', 'Programs', 'Crimson', 'Crimson.exe');
+  if (process.env.LOCALAPPDATA && fs.existsSync(exe)) return shell.openPath(exe).then((err) => { if (err) throw new Error(err); return 'app'; });
+  return shell.openExternal('https://brknue.github.io/apps/crimson/renderer/').then(() => 'web');
+}
+
+// ---- tray: CrbHub and Crimson in one place ----
+let tray = null, quitting = false;
+function showMain() { if (!mainWindow || mainWindow.isDestroyed()) createWindow(); else { mainWindow.show(); mainWindow.focus(); } }
+function makeTray() {
+  try { tray = new Tray(path.join(__dirname, 'build', 'icon.png')); } catch { return; }
+  tray.setToolTip('CrbHub');
+  tray.setContextMenu(Menu.buildFromTemplate([
+    { label: 'Open CrbHub', click: showMain },
+    { label: 'Open Crimson', click: () => openCrimson().catch(() => {}) },
+    { type: 'separator' },
+    { label: 'Settings', click: () => { showMain(); send('app:open-tool', 'settings'); } },
+    { label: 'Panic (wipe and disconnect)', click: () => { showMain(); send('tray:panic', null); } },
+    { type: 'separator' },
+    { label: 'Quit', click: () => { quitting = true; app.quit(); } },
+  ]));
+  tray.on('click', showMain);
+}
+app.on('before-quit', () => { quitting = true; });
 
 app.on('before-quit', async () => {
   for (const s of Object.values(stores)) s.lock();

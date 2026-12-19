@@ -9,7 +9,7 @@ window.NyxCategories = [
   { name: 'Cyber Toolkit', ids: ['scan', 'ping', 'trace', 'dns', 'whois', 'subs', 'http', 'tls', 'hash', 'encoder'] },
   { name: 'Secrets & Keys', ids: ['pwgen', 'passphrase', 'pwcheck', 'totp', 'uuid'] },
   { name: 'Utilities', ids: ['json', 'regex', 'diff', 'time', 'unicode', 'eml', 'steg'] },
-  { name: 'System & Files', ids: ['checksum', 'filecrypt', 'exif', 'clip', 'lan', 'audit', 'wipe', 'block'] },
+  { name: 'System & Files', ids: ['checksum', 'filecrypt', 'exif', 'clip', 'lan', 'audit', 'wipe', 'block', 'settings'] },
 ];
 
 function registerTool(def) {

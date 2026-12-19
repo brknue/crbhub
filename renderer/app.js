@@ -221,6 +221,7 @@
   window.nyx.onNotice((msg) => toast(String(msg)));
 
   window.nyx.onOpenTool((id) => { if (tools[id]) openTool(id); });
+  window.nyx.onTrayPanic(() => document.getElementById('panic-btn').click());
 
   // Incoming-connection alerts run for as long as CrbHub is open, whatever tab you're on.
   window.nyx.conn.start().catch(() => {});
